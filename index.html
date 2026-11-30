@@ -6,6 +6,7 @@
     <title>Kế Toán DNSN - Thông Tư 58/2026/TT-BTC</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
     <!-- Font Be Vietnam Pro & Inter & FontAwesome -->
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -35,16 +36,38 @@
         }
     </script>
     <style>
-        body { font-family: 'Be Vietnam Pro', 'Inter', sans-serif; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        body {
+            font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8;
+            }
 
         /* Print Styles for A4 Accounting Books & Vouchers */
         @media print {
-            body * { visibility: hidden; }
-            #print-area, #print-area * { visibility: visible; }
+            body * {
+                visibility: hidden;
+            }
+
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+
             #print-area {
                 position: absolute;
                 left: 0;
@@ -56,14 +79,34 @@
                 margin: 0 !important;
                 box-shadow: none !important;
             }
-            .no-print { display: none !important; }
-            table { border-collapse: collapse !important; width: 100% !important; font-size: 10.5px !important; }
-            th, td { border: 1px solid #000 !important; padding: 4px 5px !important; }
-            @page { size: A4 landscape; margin: 10mm; }
+
+            .no-print {
+                display: none !important;
+            }
+
+            table {
+                border-collapse: collapse !important;
+                width: 100% !important;
+                font-size: 10.5px !important;
+            }
+
+            th, td {
+                border: 1px solid #000 !important;
+                padding: 4px 5px !important;
+            }
+
+            @page {
+                size: A4 landscape;
+                margin: 10mm;
+            }
         }
 
         /* Custom Searchable Combobox */
-        .scb-wrapper { position: relative; width: 100%; }
+        .scb-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
         .scb-dropdown {
             position: absolute;
             top: calc(100% + 2px);
@@ -77,6 +120,7 @@
             box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
             z-index: 60;
         }
+
         .scb-item {
             padding: 0.45rem 0.75rem;
             font-size: 0.75rem;
@@ -84,8 +128,15 @@
             border-bottom: 1px solid #f1f5f9;
             transition: background-color 0.12s;
         }
-        .scb-item:last-child { border-bottom: none; }
-        .scb-item:hover, .scb-item.active { background-color: #eff6ff; color: #1e40af; }
+
+            .scb-item:last-child {
+                border-bottom: none;
+            }
+
+            .scb-item:hover, .scb-item.active {
+                background-color: #eff6ff;
+                color: #1e40af;
+            }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-800">
@@ -1036,36 +1087,111 @@
             showToast(`Đã đăng nhập tài khoản: ${u.fullName}`, 'info');
             renderCurrentView();
         }
+        //function formatToDDMMYYYY(dateInput) {
+        //    if (!dateInput) return '';
+
+        //    // Nếu đã là dạng dd/MM/yyyy thì giữ nguyên
+        //    if (typeof dateInput === 'string' && /^\d{2}\/\d{2}\/\d{4}$/.test(dateInput.trim())) {
+        //        return dateInput.trim();
+        //    }
+
+        //    // Nếu là đối tượng Date
+        //    if (dateInput instanceof Date && !isNaN(dateInput)) {
+        //        const day = String(dateInput.getDate()).padStart(2, '0');
+        //        const month = String(dateInput.getMonth() + 1).padStart(2, '0');
+        //        const year = dateInput.getFullYear();
+        //        return `${day}/${month}/${year}`;
+        //    }
+
+        //    // Nếu là chuỗi yyyy-MM-dd hoặc yyyy-MM-ddTHH:mm:ss
+        //    const cleanStr = String(dateInput).trim().split('T')[0].split(' ')[0];
+        //    if (cleanStr.includes('-')) {
+        //        const [year, month, day] = cleanStr.split('-');
+        //        if (year && month && day) {
+        //            return `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year}`;
+        //        }
+        //    }
+
+        //    return cleanStr;
+        //}
+
+        // Hàm phụ trợ: Đưa mọi định dạng (dd/MM/yyyy, yyyy-MM-dd, ISO timestamp) về chuẩn yyyy-MM-dd
+        function normalizeToISO(dateInput) {
+            if (!dateInput) return '';
+            const cleanStr = String(dateInput).trim().split('T')[0].split(' ')[0];
+
+            // Đảo dd/MM/yyyy -> yyyy-MM-dd
+            if (cleanStr.includes('/')) {
+                const [d, m, y] = cleanStr.split('/');
+                if (y && m && d) return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+            }
+            // Chuẩn hóa yyyy-MM-dd
+            if (cleanStr.includes('-')) {
+                const [y, m, d] = cleanStr.split('-');
+                if (y && m && d) return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+            }
+            return cleanStr;
+        }
 
         function isDateLocked(dateStr) {
-            const lockDate = appState.config.lockDate;
-            if (!lockDate || !dateStr) return false;
-            return dateStr <= lockDate;
+            const lockDateRaw = appState?.config?.lockDate;
+            if (!lockDateRaw || !dateStr) return false;
+            return normalizeToISO(dateStr) <= normalizeToISO(lockDateRaw);
         }
 
         function guardVoucherOperation(dateStr, actionLabel = 'thao tác') {
+            // 1. Kiểm tra quyền ghi dữ liệu
             if (!checkUserPermission('WRITE')) return false;
-            if (appState.config.lockDate && dateStr && isDateLocked(dateStr)) {
-                showToast(`Sổ kế toán đã khóa đến hết ngày ${formatDateVN(appState.config.lockDate)}. Không thể lưu phát sinh trước hoặc bằng ngày khóa sổ (${formatDateVN(dateStr)})!`, 'error');
+
+            // 2. Lấy ngày khóa sổ; nếu hệ thống chưa thiết lập khóa sổ thì cho phép thao tác ngay
+            const lockDate = appState?.config?.lockDate;
+            if (!lockDate) return true;
+
+            // 3. Chặn nếu chứng từ bị thiếu ngày trong khi sổ đang khóa
+            if (!dateStr) {
+                showToast(`Vui lòng nhập ngày chứng từ trước khi ${actionLabel}!`, 'error');
                 return false;
             }
-            return true;
-        }
 
-        function isDateLocked(dateStr) {
-            const lockDate = appState.config.lockDate;
-            if (!lockDate || !dateStr) return false;
-            return dateStr <= lockDate;
-        }
-
-        function guardVoucherOperation(dateStr, actionLabel = 'thao tác') {
-            if (!checkUserPermission('WRITE')) return false;
+            // 4. Kiểm tra ngày chứng từ có rơi vào kỳ đã khóa không
             if (isDateLocked(dateStr)) {
-                showToast(`Sổ kế toán đã khóa đến hết ngày ${formatDateVN(appState.config.lockDate)}. Không thể ${actionLabel} chứng từ ngày ${formatDateVN(dateStr)}!`, 'error');
+                const lockDateDisplay = typeof formatDateVN === 'function' ? formatDateVN(lockDate) : lockDate;
+                const voucherDateDisplay = typeof formatDateVN === 'function' ? formatDateVN(dateStr) : dateStr;
+
+                showToast(
+                    `Sổ kế toán đã khóa đến hết ngày ${lockDateDisplay}. Không thể ${actionLabel} chứng từ ngày ${voucherDateDisplay}!`,
+                    'error'
+                );
                 return false;
             }
+
             return true;
         }
+
+
+        //function guardVoucherOperation(dateStr, actionLabel = 'thao tác') {
+        //    if (!checkUserPermission('WRITE')) return false;
+        //    if (appState.config.lockDate && dateStr && isDateLocked(dateStr)) {
+        //        showToast(`Sổ kế toán đã khóa đến hết ngày ${formatDateVN(appState.config.lockDate)}. Không thể ${actionLabel} chứng từ ngày ${formatDateVN(dateStr)}!`, 'error');
+        //        return false;
+        //    }
+        //    return true;
+        //}
+
+        //function isDateLocked(dateStr) {
+        //    const lockDate = appState.config.lockDate;
+        //    if (!lockDate || !dateStr) return false;
+        //    return dateStr <= lockDate;
+        //}
+
+        ////function guardVoucherOperation(dateStr, actionLabel = 'thao tác') {
+        ////    if (!checkUserPermission('WRITE')) return false;
+        ////    if (isDateLocked(dateStr)) {
+        ////        showToast(`Sổ kế toán đã khóa đến hết ngày ${formatDateVN(appState.config.lockDate)}. Không thể ${actionLabel} chứng từ ngày ${formatDateVN(dateStr)}!`, 'error');
+        ////        return false;
+        ////    }
+        ////    return true;
+        ////}
 
         // =========================================================================
         // 3. UTILITY & FORMATTING HELPERS
@@ -1075,11 +1201,38 @@
             return Math.round(Number(amount)).toLocaleString('vi-VN');
         }
 
-        function formatDateVN(dateStr) {
-            if (!dateStr) return '';
-            const parts = dateStr.split('-');
-            if (parts.length !== 3) return dateStr;
-            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        //function formatDateVN(dateStr) {
+        //    if (!dateStr) return '';
+        //    const parts = dateStr.split('-');
+        //    if (parts.length !== 3) return dateStr;
+        //    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        //}
+        function formatDateVN(dateInput) {
+            if (!dateInput) return '';
+
+            // Nếu đã là dạng dd/MM/yyyy thì giữ nguyên
+            if (typeof dateInput === 'string' && /^\d{2}\/\d{2}\/\d{4}$/.test(dateInput.trim())) {
+                return dateInput.trim();
+            }
+
+            // Nếu là đối tượng Date
+            if (dateInput instanceof Date && !isNaN(dateInput)) {
+                const day = String(dateInput.getDate()).padStart(2, '0');
+                const month = String(dateInput.getMonth() + 1).padStart(2, '0');
+                const year = dateInput.getFullYear();
+                return `${day}/${month}/${year}`;
+            }
+
+            // Nếu là chuỗi yyyy-MM-dd hoặc yyyy-MM-ddTHH:mm:ss
+            const cleanStr = String(dateInput).trim().split('T')[0].split(' ')[0];
+            if (cleanStr.includes('-')) {
+                const [year, month, day] = cleanStr.split('-');
+                if (year && month && day) {
+                    return `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year}`;
+                }
+            }
+
+            return cleanStr;
         }
 
         function filterByGlobalPeriod(records) {
@@ -1704,7 +1857,7 @@
             const bottomLockEl = document.getElementById('bottom-lock-status');
             if (bottomLockEl) {
                 if (appState.config.lockDate) {
-                    bottomLockEl.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-900/80 text-rose-200 border border-rose-600/60';
+                    bottomLockEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-900/80 text-rose-200 border border-rose-600/60';
                     bottomLockEl.innerHTML = `<i class="fa-solid fa-lock mr-1"></i>Khóa sổ (${formatDateVN(appState.config.lockDate)})`;
                 } else {
                     bottomLockEl.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-900/70 text-emerald-300 border border-emerald-700/60';
@@ -2594,6 +2747,12 @@
             e.preventDefault();
             const dateVal = document.getElementById('pur-date').value;
             if (!guardVoucherOperation(dateVal, editId ? 'cập nhật' : 'lập')) return;
+            if (editId) {
+                const oldPurchase = appState.purchases.find(x => x.id === editId);
+                if (oldPurchase && !guardVoucherOperation(oldPurchase.date, 'sửa')) {
+                    return;
+                }
+            }
 
             const code = document.getElementById('pur-code').value.trim();
             const purType = document.getElementById('pur-type').value;
@@ -7093,7 +7252,7 @@ function updateCfPartnerDropdown(type, selectedId = '') {
                             1. Khóa Sổ Kế Toán Theo Kỳ
                         </h3>
                         <span class="px-3 py-1 rounded-full text-xs font-bold ${lockDate ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
-                            ${lockDate ? `ĐÃ KHÓA SỔ ĐẾN HẾT NGÀY ${formatDateVN(lockDate)}` : 'ĐANG MỞ SỔ TOÀN BỘ KỲ'}
+                            ${lockDate ? `ĐÃ KHÓA SỔ ĐẾN HẾT NGÀY ${lockDate}` : 'ĐANG MỞ SỔ TOÀN BỘ KỲ'}
                         </span>
                     </div>
 
@@ -7692,7 +7851,7 @@ function doPost(e) {
         return jsonResponse({ status: 'error', message: auth.message });
       }
       writeAllDataToSheets(payload.data);
-      return jsonResponse({ status: 'ok', message: 'Đã đồng bộ toàn bộ dữ liệu (gồm DM_NguoiDung) lên Google Sheets thành công!' });
+      return jsonResponse({ status: 'ok', message: 'Đã đồng bộ toàn bộ dữ liệu lên Google Sheets thành công!' });
     }
     return jsonResponse({ status: 'error', message: 'Action không hợp lệ' });
   } catch (err) {
